@@ -1,131 +1,431 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minecraft Bedrock Realm Add‑Ons</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --accent: #22c55e;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --border: #1f2937;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(180deg, #020617, #0f172a);
-      color: var(--text);
-    }
-    header {
-      text-align: center;
-      padding: 48px 16px 24px;
-    }
-    h1 {
-      margin: 0;
-      font-size: 2.2rem;
-      letter-spacing: 1px;
-    }
-    .subtitle {
-      color: var(--muted);
-      margin-top: 8px;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-      display: grid;
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-    }
-    .card h2 {
-      margin: 0 0 10px 0;
-      font-size: 1.3rem;
-      color: var(--accent);
-    }
-    ul {
-      margin: 0;
-      padding-left: 18px;
-      line-height: 1.6;
-    }
-    .coming h2 { color: #facc15; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      padding: 28px 16px 40px;
-      font-size: 0.95rem;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gurt Season 2</title>
+
+<style>
+
+:root{
+--bg:#0b1120;
+--card:#111827;
+--accent:#22c55e;
+--accent2:#16a34a;
+--text:#e5e7eb;
+--muted:#9ca3af;
+--border:#1f2937;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Inter, system-ui, Arial;
+background:radial-gradient(circle at top,#111827,#020617);
+color:var(--text);
+}
+
+/* NOTIFICATION */
+
+.notification{
+position:fixed;
+bottom:20px;
+right:20px;
+background:var(--accent);
+color:#022c22;
+padding:16px 24px;
+border-radius:10px;
+font-weight:700;
+box-shadow:0 10px 30px rgba(34,197,94,0.3);
+animation:slideIn 0.3s ease-out, slideOut 3.7s ease-in forwards;
+z-index:9999;
+}
+
+@keyframes slideIn{
+from{
+transform:translateX(400px);
+opacity:0;
+}
+to{
+transform:translateX(0);
+opacity:1;
+}
+}
+
+@keyframes slideOut{
+0%{
+transform:translateX(0);
+opacity:1;
+}
+100%{
+transform:translateX(400px);
+opacity:0;
+}
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:100px 20px 80px;
+}
+
+.hero h1{
+font-size:3rem;
+margin:0;
+letter-spacing:1px;
+}
+
+.hero p{
+color:var(--muted);
+margin-top:10px;
+font-size:1.1rem;
+}
+
+.buttons{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.btn{
+background:var(--accent);
+padding:14px 22px;
+border-radius:10px;
+text-decoration:none;
+color:#022c22;
+font-weight:700;
+transition:.2s;
+}
+
+.btn:hover{
+background:var(--accent2);
+transform:translateY(-2px);
+}
+
+.btn.secondary{
+background:#1f2937;
+color:var(--text);
+}
+
+/* NOTICE */
+
+.notice{
+max-width:800px;
+margin:40px auto;
+background:#1f2937;
+border:2px solid #facc15;
+border-radius:14px;
+padding:20px;
+text-align:center;
+color:#facc15;
+line-height:1.6;
+}
+
+.notice a{
+color:#22c55e;
+font-weight:700;
+text-decoration:none;
+}
+
+.notice a:hover{
+text-decoration:underline;
+}
+
+/* SECTION */
+
+.section{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+}
+
+.section h2{
+text-align:center;
+font-size:2rem;
+margin-bottom:40px;
+}
+
+/* PLUGINS GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:14px;
+padding:22px;
+transition:.2s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+border-color:#22c55e;
+}
+
+.card h3{
+margin:0 0 8px;
+color:var(--accent);
+}
+
+.meta{
+font-size:.9rem;
+color:var(--muted);
+margin-bottom:10px;
+}
+
+.card p{
+margin:0;
+line-height:1.5;
+color:#cbd5f5;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:50px 20px;
+color:var(--muted);
+border-top:1px solid var(--border);
+margin-top:60px;
+}
+/* IP SECTION */
+
+.ip-section{
+text-align:center;
+padding:40px 20px;
+}
+
+.ip-section h2{
+font-size:2rem;
+margin-bottom:30px;
+}
+
+.ip-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+max-width:700px;
+margin:auto;
+}
+
+.ip-card{
+background:#111827;
+border:1px solid #1f2937;
+border-radius:16px;
+padding:28px;
+width:100%;
+max-width:320px;
+transition:.25s;
+}
+
+.ip-card:hover{
+transform:translateY(-6px);
+border-color:#22c55e;
+}
+
+.ip-card h3{
+margin-top:0;
+color:#22c55e;
+}
+
+.ip{
+font-size:clamp(0.9rem, 2.5vw, 1.1rem);
+background:#020617;
+padding:10px;
+border-radius:8px;
+margin:15px 0;
+font-family:monospace;
+
+word-break:break-word;
+overflow-wrap:anywhere;
+text-align:center;
+}
+
+.copy-btn{
+background:#22c55e;
+border:none;
+padding:10px 16px;
+border-radius:8px;
+font-weight:700;
+cursor:pointer;
+}
+
+.copy-btn:hover{
+background:#16a34a;
+}
+</style>
+
 </head>
+
 <body>
-  <header>
-    <h1>Minecraft Bedrock Realm Add‑Ons</h1>
-    <div class="subtitle">Custom features active on this realm</div>
-  </header>
 
-  <main class="container">
-    <section class="card">
-      <h2>Lifesteal Addon</h2>
-      <ul>
-        <li>Lose a heart when killed by a player</li>
-        <li>Gain a heart when killing a player</li>
-        <li>Craftable hearts (Max 20)</li>
-        <li>If you lose all hearts, you enter Spectator Mode</li>
-        <li>Revive dead players using the Beacon of Life</li>
-        <li>Use Heart of Life after revival to gain extra hearts (Max +5)</li>
-      </ul>
-    </section>
+<!-- HERO -->
 
-    <section class="card">
-      <h2>Veinminer & Treeminer</h2>
-      <ul>
-        <li>Hold sneak and break a block to mine the full vein or tree</li>
-        <li>Unsneak to stop mining immediately</li>
-      </ul>
-    </section>
+<section class="hero">
+<h1>Gurt Season 2</h1>
+<p>A competitive Lifesteal SMP</p>
 
-    <section class="card">
-      <h2>No End (Temporary)</h2>
-      <ul>
-        <li>The End dimension is disabled for the first week of the realm</li>
-      </ul>
-    </section>
+<div class="buttons">
+<a class="btn" href="https://discord.gg/x56qt6JTjv">Discord Server</a>
+<a class="btn secondary" href="#features">View Features</a>
+</div>
+</section>
 
-    <section class="card">
-      <h2>Keep It One Mace</h2>
-      <ul>
-        <li>Only ONE mace exists on the server at a time</li>
-        <li>The mace holder’s location is broadcast every 10 minutes</li>
-      </ul>
-    </section>
+<!-- SERVER IP SECTION -->
 
-    <section class="card">
-      <h2>Java Essentials</h2>
-      <ul>
-        <li>Moderation addon</li>
-      </ul>
-    </section>
+<section class="ip-section">
 
-    <section class="card coming">
-      <h2>Coming Soon — Battle Pass</h2>
-      <ul>
-        <li>Earn rewards the longer you play</li>
-        <li>Includes +1 additional mace</li>
-      </ul>
-    </section>
-  </main>
+<h2>Join The Server</h2>
 
-  <footer>
-    Listening to suggestions.
-  </footer>
+<div class="ip-grid">
+
+<div class="ip-card">
+<h3>Java Edition</h3>
+<p class="ip">gurts2.minekeep.gg</p>
+<button onclick="copyIP('gurts2.minekeep.gg')" class="copy-btn">Copy IP</button>
+</div>
+
+<div class="ip-card">
+<h3>Bedrock Edition</h3>
+<p class="ip">gurts2.bedrock.minekeep.gg</p>
+<button onclick="copyIP('gurts2.bedrock.minekeep.gg')" class="copy-btn">Copy IP</button>
+</div>
+
+</div>
+
+</section>
+<!-- VOICE CHAT REQUIREMENT -->
+
+<div class="notice">
+⚠ <b>Proximity Voice Chat Requirement</b><br><br>
+
+You must have:
+
+<br>• <b>Minecraft: Java Edition</b> <br>• <b>Minecraft Version 1.21.11</b> <br>• <b>Latest Fabric Loader</b> <br>• <b>Simple Voice Chat Mod</b>
+
+<br><br>
+
+<a href="https://maven.fabricmc.net/net/fabricmc/fabric-installer/1.1.1/fabric-installer-1.1.1.exe" target="_blank">Download Fabric Installer</a> <br> <a href="https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat/download/7614201" target="_blank">Download Simple Voice Chat</a>
+<br><br>
+<a href="https://youtu.be/HuaWNDRaGPM?si=68yqsFFi_pl65UM3&t=56" target="_blank">Tutorial Video</a>
+</div>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+<h2>Server Features</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>LifeSteal</h3>
+<div class="meta">Modrinth • v3.9.1</div>
+<p>Kill players to gain hearts and lose hearts when dying. A competitive survival system.</p>
+</div>
+
+<div class="card">
+<h3>Veinminer</h3>
+<div class="meta">Modrinth • v2.5.3</div>
+<p>Mine entire ore veins instantly to speed up resource gathering.</p>
+</div>
+
+<div class="card">
+<h3>Combat Log Protection</h3>
+<div class="meta">Modrinth • v1.13</div>
+<p>Prevents players from escaping fights by logging out.</p>
+</div>
+
+<div class="card">
+<h3>Fox Anti-Cheat</h3>
+<div class="meta">Modrinth • v1.2.0</div>
+<p>Detects and blocks unfair cheats to keep the server balanced.</p>
+</div>
+
+<div class="card">
+<h3>FoxOneMace</h3>
+<div class="meta">Modrinth • v1.8</div>
+<p>Limited Maces: 5</p>
+</div>
+
+<div class="card">
+<h3>MineSpawners</h3>
+<div class="meta">SpigotMC • v2.9</div>
+<p>Mine mob spawners with Silk Touch and relocate them.</p>
+</div>
+
+<div class="card">
+<h3>Simple Voice Chat</h3>
+<div class="meta">Modrinth • v2.6.12</div>
+<p>Proximity-based voice communication with nearby players.</p>
+</div>
+
+<div class="card">
+<h3>Geyser Movement Fix</h3>
+<div class="meta">Modrinth • v1.0.0</div>
+<p>Improves movement for Bedrock players and prevents rubber-banding.</p>
+</div>
+
+<div class="card">
+<h3>Chunky</h3>
+<div class="meta">Modrinth • v1.4.40</div>
+<p>Pre-generates chunks to reduce lag while exploring.</p>
+</div>
+
+<div class="card">
+<h3>TabTPS</h3>
+<div class="meta">Hangar • v1.3.30</div>
+<p>Displays TPS and server performance stats.</p>
+</div>
+
+<div class="card">
+<h3>Portals Control</h3>
+<div class="meta">Modrinth • v1.0</div>
+<p>Controls and customizes portal mechanics.</p>
+</div>
+
+<div class="card">
+<h3>AxInventoryRestore</h3>
+<div class="meta">Modrinth • v3.11.3</div>
+<p>Allows admins to restore player inventories after crashes.</p>
+</div>
+
+<div class="card">
+<h3>WorldEdit</h3>
+<div class="meta">Modrinth</div>
+<p>Powerful world editing tools used by admins.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+Suggestions appreciated • Gurt Season 2
+</footer>
+
+<script>
+function copyIP(ip){
+navigator.clipboard.writeText(ip);
+showNotification("IP Copied: " + ip);
+}
+
+function showNotification(message){
+const notification = document.createElement('div');
+notification.className = 'notification';
+notification.textContent = message;
+document.body.appendChild(notification);
+
+setTimeout(() => notification.remove(), 4000);
+}
+</script>
+
 </body>
 </html>
